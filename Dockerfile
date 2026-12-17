@@ -1,7 +1,7 @@
 # Upstream's official image, pinned. It honours $PORT, keeps no data between
 # restarts (the SQLite shop is rebuilt on every boot, by design) and is distroless,
 # so there is no shell: everything Railway needs is done with COPY.
-FROM bkimminich/juice-shop:v20.4.0
+FROM bkimminich/juice-shop:v20.5.0
 
 # Lets template variables reach the config (base URL, chatbot LLM, safety mode).
 COPY --chown=65532:0 custom-environment-variables.yml /juice-shop/config/custom-environment-variables.yml

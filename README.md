@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/juice-shop?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=juice-shop)
 
-[OWASP Juice Shop](https://github.com/juice-shop/juice-shop) is probably the most modern and sophisticated insecure web application. It is a fake online juice store with more than 100 hacking challenges built in, covering the whole OWASP Top Ten and much more: SQL injection, XSS, broken authentication, insecure deserialization, JWT forgery, SSRF, prompt injection against an AI chatbot and others. A score board tracks what you have solved. This template runs the official Juice Shop 20.4.0 image on Railway as one small service, with variables for CTF events and the chatbot challenges.
+[OWASP Juice Shop](https://github.com/juice-shop/juice-shop) is probably the most modern and sophisticated insecure web application. It is a fake online juice store with more than 100 hacking challenges built in, covering the whole OWASP Top Ten and much more: SQL injection, XSS, broken authentication, insecure deserialization, JWT forgery, SSRF, prompt injection against an AI chatbot and others. A score board tracks what you have solved. This template runs the official Juice Shop 20.5.0 image on Railway as one small service, with variables for CTF events and the chatbot challenges.
 
 **Juice Shop is deliberately vulnerable.** Use it for training, workshops and CTFs only. Never put real data, real passwords or real payment details into it, and delete the service when your session is over.
 
@@ -44,7 +44,7 @@ Open your Railway domain and start hacking. Nothing else is needed: the shop, it
 - **Memory:** about 175 MB idle and 160–180 MB under load in our test, so it fits a 0.5 GB plan.
 - **Safety mode:** upstream turns off the challenges that can hang or crash the server (RCE and XXE denial of service, memory bomb, SSTi, some XSS ones) when it runs in Docker. Railway's containers don't look like Docker to Juice Shop, so the image adds the marker file and behaves exactly like `docker run bkimminich/juice-shop`. Set `SAFETY_MODE=disabled`, or use `NODE_ENV=ctf`, to turn them all on; a solved denial-of-service challenge can then make the service unresponsive until it restarts.
 - **Config profiles:** `NODE_ENV` picks one of upstream's config files: empty for the standard shop, or `ctf`, `tutorial`, `quiet`, `unsafe`, `mozilla`, `bodgeit`, `juicebox` and others.
-- **Image:** upstream's `bkimminich/juice-shop:v20.4.0`, pinned, plus a small config file that maps the template variables and the Docker marker file.
+- **Image:** upstream's `bkimminich/juice-shop:v20.5.0`, pinned, plus a small config file that maps the template variables and the Docker marker file.
 
 ## Why Deploy OWASP Juice Shop on Railway?
 
